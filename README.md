@@ -14,6 +14,7 @@
   <img alt="Python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-127f3c">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-d3202c">
   <img alt="Single file" src="https://img.shields.io/badge/single-file-17181c">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-f2c81e"></a>
 </p>
 
 <p align="center">
@@ -111,6 +112,10 @@ An internet connection is only used to load two fonts, and the PDF libraries whe
 - Windows only for now.
 - Very fast writing can sometimes join two letters.
 - The tails of letters like *g*, *p* and *y* sit on the line instead of below it.
+
+## License
+
+Free to use, change and share under the [MIT License](LICENSE).
 
 ## Author
 

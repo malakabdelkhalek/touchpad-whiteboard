@@ -32,7 +32,8 @@ A normal app only gets mouse movement from the touchpad. This one reads the **re
 
 | | |
 |---|---|
-| **Handwriting that lines up**<br>Write each letter big, all in the same spot. Every letter is resized and placed after the last one, on the line. | <img src="docs/writing.gif" alt="Letters lining up into words" width="380"> |
+| **Smooth pen, tidy words**<br>Hold `Ctrl` and slide your finger. When you pause, the word is smoothed and set on one line. One undo brings your own writing back. | <img src="docs/smooth.gif" alt="A word climbing off the line, then set straight on it" width="380"> |
+| **The whole touchpad as paper**<br>Double-tap, then write each letter big, all in the same spot. Every letter is resized and placed after the last one. | <img src="docs/writing.gif" alt="Letters lining up into words" width="380"> |
 | **Shapes that clean themselves up**<br>Draw a rough circle, box, arrow or star and it becomes a neat one. | <img src="docs/shapes.gif" alt="A rough circle becoming a clean circle" width="380"> |
 | **Tables**<br>Pick a size from the menu, then type in the cells. | <img src="docs/table.gif" alt="A table being filled in" width="380"> |
 | **Write on PDFs**<br>Open a PDF, highlight it, write on it and export it again. | <img src="docs/pdf.gif" alt="Highlighting a line in a PDF" width="380"> |
@@ -66,6 +67,16 @@ The whiteboard opens in its own window. Keep the black window open while you wri
 
 ## How to write
 
+**With the cursor (easiest)**
+
+1. Move the cursor to where you want to write.
+2. **Hold `Ctrl` and slide your finger.** Let go to lift the pen. You can also click and drag.
+3. Pause for a moment and the word lines itself up. `Ctrl` + `Z` brings back exactly what you wrote.
+
+For drawings and maths, press `P` for the **Simple pen**: same ink, never tidied.
+
+**With the whole touchpad**
+
 1. Move the mouse to where you want to write and **double-tap**.
 2. Write one letter, big, anywhere on the touchpad.
 3. Lift your finger and write the next letter **in the same spot**. Pause a little longer to leave a space.
@@ -76,12 +87,13 @@ The whiteboard opens in its own window. Keep the black window open while you wri
 | Key | Action | Key | Action |
 |---|---|---|---|
 | `W` | Write | `V` | Move and resize |
-| `P` | Pen (mouse) | `H` | Highlighter |
+| `P` | Simple pen | `H` | Highlighter |
+| `Ctrl` (hold) | Pen down | `Enter` | Finish writing |
 | `S` | Draw a shape | `T` | Type text |
 | `E` | Eraser | `C` | Cover an answer |
 | `R` | Ruler | `O` | Compass |
-| `1` to `5` | Colours | `Enter` | Finish writing |
 | `Ctrl` + `Z` | Undo | `Ctrl` + `Y` | Redo |
+| `1` to `5` | Colours | | |
 
 Move the mouse to the top of the screen to open the menu.
 
@@ -99,8 +111,10 @@ flowchart LR
 - **Sending it to the page.** A small local server streams every touch to the browser window. It only listens on your own computer.
 - **Finding the letters.** Strokes are grouped using the pause between them, where they start and how they overlap. That is how it knows that the bar of a *t* belongs to the *t*, but that an *L* after an *I* is a new letter.
 - **Placing them.** Each finished letter is scaled to the line height and set after the previous one.
+- **Lining up a word.** For writing with the cursor, every letter either stands on the line or hangs below it (*g*, *p*, *y*). The program weighs the combinations for the whole word, keeps the calmest one, and moves letters as whole pieces, so their shape is never bent.
 
-Only the Python standard library is used: `ctypes`, `http.server`, `threading` and `json`.
+On the Python side only the standard library is used: `ctypes`, `http.server`, `threading` and `json`.
+The ink is drawn with [perfect-freehand](https://github.com/steveruizok/perfect-freehand) by Steve Ruiz (MIT), which is included in the file.
 
 ## Privacy
 
@@ -110,8 +124,8 @@ An internet connection is only used to load two fonts, and the PDF libraries whe
 ## Known limits
 
 - Windows only for now.
-- Very fast writing can sometimes join two letters.
-- The tails of letters like *g*, *p* and *y* sit on the line instead of below it.
+- Lining up is a guess. With very uneven letters it can get a word wrong: undo it, or switch off **Line up my letters** in Settings.
+- With the whole touchpad, very fast writing can join two letters, and the tails of *g*, *p* and *y* sit on the line instead of below it.
 
 ## License
 
